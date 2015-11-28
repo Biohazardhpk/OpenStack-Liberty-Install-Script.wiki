@@ -23,9 +23,9 @@ A graphical environment is optional since most of the work will be carried out t
 ## Network configuration
 
 ### Controller
--The controller node has two Network Interfaces: eth0 (used for management network) and eth1 is external.
+- The controller node has two Network Interfaces: eth0 (used for management network) and eth1 is external.
 
--Change to super user mode:
+- Change to super user mode:
 
 sudo su
 Set the hostname:
