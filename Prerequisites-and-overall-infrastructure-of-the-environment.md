@@ -15,3 +15,5 @@ For the deployment two virtual machines will be necessary with two NIC cards att
 ## Machines configuration
 - If you want to have a decent running speed for the cloud environment I recommend that each virtual machine to have at least 4 GB of RAM memory and a virtual HDD of 320 GB.
 - The operation system is [Ubuntu 14.04 LTS "Trusty Tahr" x64](https://help.ubuntu.com/community/Installation/MinimalCD) 
+-- During the installation select "Basic Ubuntu server" and "SSH server" at minimum
+--- A graphical environment is optional since most of the work will be carried out trough MobaXterm
