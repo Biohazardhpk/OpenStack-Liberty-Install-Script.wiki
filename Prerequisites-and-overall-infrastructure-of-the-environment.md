@@ -6,3 +6,4 @@
 
 ## Hardware Infrastructure
 
+![](http://s3.postimg.org/p8jo6dq9f/Network_config.png)
