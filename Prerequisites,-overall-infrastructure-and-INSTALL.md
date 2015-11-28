@@ -371,7 +371,7 @@ If not you should end up with this:
 
 # Authors
 
-Copyright (C)Eduard LUCHIAN : luchian.eduard@com.utcuj.ro
+Copyright (C)Eduard LUCHIAN : eduard.luchian@com.utcluj.ro
 
 # References
 - http://docs.openstack.org/liberty/install-guide-ubuntu/
