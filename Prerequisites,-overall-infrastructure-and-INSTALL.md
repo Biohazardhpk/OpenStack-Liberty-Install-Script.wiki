@@ -362,6 +362,16 @@ If not you should end up with this:
 >demo
 >>DEMO_PASS
 
+Note:If you reboot your VM's in order to re-spring the cloud you must run:
+
+>On the Controller
+
+    ./controller-restart.sh
+
+>On the Compute
+
+    ./compute-restart.sh
+
 # This tutorial will be continued with:
 - Configuring the network for internet access to the instances
 - Launching an instance
