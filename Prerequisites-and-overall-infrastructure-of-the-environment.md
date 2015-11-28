@@ -132,3 +132,17 @@ Edit network settings to configure the interfaces eth0 and eth1:
         network 10.3.3.0
         gateway 10.3.3.1
         dns-nameservers 8.8.8.8 8.8.4.4 (Here please check your network configuration and substitute appropriately) 
+
+# OpenStack environment details
+
+The environment that is deployed here is the Liberty flavor with the following components:
+
+- Dashboard - **Horizon** - Provides a web-based self-service portal to interact with underlying OpenStack services, such as launching an instance, assigning IP addresses and configuring access controls.
+
+- Compute - **Nova** - Manages the lifecycle of compute instances in an OpenStack environment. Responsibilities include spawning, scheduling and decommissioning of virtual machines on demand.
+
+- Networking - **Neutron** - Enables Network-Connectivity-as-a-Service for other OpenStack services, such as OpenStack Compute. Provides an API for users to define networks and the attachments into them. Has a pluggable architecture that supports many popular networking vendors and technologies.
+ 	 	
+- Identity service - **Keystone** - Provides an authentication and authorization service for other OpenStack services. Provides a catalog of endpoints for all OpenStack services.
+
+- Image service - **Glance** - Stores and retrieves virtual machine disk images. OpenStack Compute makes use of this during instance provisioning.
