@@ -26,8 +26,8 @@ A graphical environment is optional since most of the work will be carried out t
 - The controller node has two Network Interfaces: eth0 (used for management network) and eth1 is external.
 
 - Change to super user mode:
+'sudo su'
 
-sudo su
 Set the hostname:
 
 vi /etc/hostname
