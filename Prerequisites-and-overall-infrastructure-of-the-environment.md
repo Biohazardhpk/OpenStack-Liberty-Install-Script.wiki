@@ -146,3 +146,225 @@ The environment that is deployed here is the Liberty flavor with the following c
 - Identity service - **Keystone** - Provides an authentication and authorization service for other OpenStack services. Provides a catalog of endpoints for all OpenStack services.
 
 - Image service - **Glance** - Stores and retrieves virtual machine disk images. OpenStack Compute makes use of this during instance provisioning.
+ + It is intended to add the _Murano_ package and the _App-catalog_ **(need some help for manually implementing them)**
+
+## For the installation of the services presented above the following passwords were used:
+- To ease the installation process, this guide only covers password security where applicable. You can create secure passwords manually, generate them using a tool such as [pwgen](http://sourceforge.net/projects/pwgen/), or by running the 
+
+following command:
+
+      openssl rand -hex 10
+
+- If you wish to modify these passwords a script is provided (modconf.sh).
+
+> Database password (no variable used) Root password for the database
+
+> ADMIN_PASS	Password of user admin
+
+> DASH_DBPASS	Database password for the dashboard
+
+> DEMO_PASS	Password of user demo
+
+> GLANCE_DBPASS	Database password for Image service
+
+> GLANCE_PASS	Password of Image service user glance
+
+> KEYSTONE_DBPASS	Database password of Identity service
+
+> NEUTRON_DBPASS	Database password for the Networking service
+
+> NEUTRON_PASS	Password of Networking service user neutron
+
+> NOVA_DBPASS	Database password for Compute service
+
+> NOVA_PASS	Password of Compute service user nova
+
+> RABBIT_PASS	Password of user guest of RabbitMQ
+
+> SERVICE_PASS Password for service tenant
+
+>  SERVICE_DBPASS Password for service database
+
+# OpenStack installation
+
+## Controller node
+
+Copy the required files:
+___
+
+Change to super user mode:
+
+    sudo su
+
+___
+
+Make a new directory:
+
+    mkdir Install
+
+Navigate to it:
+
+    cd Install/
+___ 
+
+- Just drag and drop from your OS in the MobaXterm interface like this:
+
+![](http://s20.postimg.org/sx3gy6agt/moba_installl.png) 
+
+Note: The required files are:
+
+>1Controller.sh
+
+>2Controller.sh
+
+>2Compute.sh
+
+>modconf.sh
+
+>admin-openrc.sh
+
+>demo-openrc.sh
+
+>contoller-restart.sh
+
+>wsgi-keystone.conf   
+              
+
+___
+
+Make all the files executable:
+
+    chmod 755 *
+
+___
+
+Run the first script, after this script the VM will reboot. because it brings the OpenStack repo and upgrades the system.
+
+    ./1Controller.sh
+
+___
+
+
+After reboot - Change to super user mode:
+
+    sudo su
+
+___ 
+
+- At this point you can modify your installation regarding the IP addresses or the passwords by running the modification script 
+:+1: 
+
+    ./modconf.sh
+
+Note: in the prompt you will be asked to input passwords for modules that are not installed like Ceilometer. You can skip those because the script is made for a more complete future installation.
+
+___
+
+After the modconf.sh finishes or if you choose to go with the settled passwords and IP you can continue by running the second script:
+
+    ./2Controller
+
+During the script you will be prompted to enter a password for **MariaDB**
+** YOU MUST ENTER **stack** if you did not modify any passwords**  
+The prompt is displayed bellow:
+
+![](http://s20.postimg.org/t8kxaxqwt/Mysql_Pass.png)
+
+Go have a beer! Come back in 10 minutes!
+If everything goes well you should end up with this on your screen:
+
+![](http://s20.postimg.org/h99f3mlbx/controller_output.png)
+
+## Compute node
+Copy the required files:
+___
+
+Change to super user mode:
+
+    sudo su
+
+___
+
+Make a new directory:
+
+    mkdir Install
+
+Navigate to it:
+
+    cd Install/
+___ 
+
+- Just drag and drop from your OS in the MobaXterm interface like this:
+
+![](http://s20.postimg.org/sx3gy6agt/moba_installl.png) 
+
+Note: The required files are:
+
+>1Compute.sh
+
+>2Compute.sh (if you modify the passwords or IP copy this from the compute node)
+
+>modconf.sh
+
+>compute-restart.sh
+
+___
+
+Make all the files executable:
+
+    chmod 755 *
+
+___
+
+Run the first script, after this script the VM will reboot. because it brings the OpenStack repo and upgrades the system.
+
+    ./1Compute.sh
+
+___
+
+
+After reboot - Change to super user mode:
+
+    sudo su
+
+___ 
+
+ Run the second script:
+
+    ./2Controller
+
+Go have another beer! Come back in 10 minutes!
+If everything goes well after the installation you should enter in the Controller node:
+
+     nova service-list
+     neutron agent-list
+
+and end up with this:    
+
+![](http://s20.postimg.org/6npjrmf0d/controller_final.png)
+
+# Congratulation! 
+- You now have an OpenStack environment to play with.
+To access it enter in your browser:
+
+>10.0.0.11/horizon
+
+Note: If you modified the IP address for the management interface of the Controller please enter that IP.
+If not you should end up with this:
+
+![](http://s20.postimg.org/ie3h907st/openstack_login.png)
+
+-The credentials if the environment was not modified are:
+
+>admin
+>>ADMIN_PASS
+
+>demo
+>>DEMO_PASS
+
+# This tutorial will be continued with:
+- Configuring the network for instances internet access
+- Launching an instance
+- Adding Murano and App-Catalog **Need some help, if can, please DO!**
+- Second Compute node
+- Who knows maybe even PIZZA!
