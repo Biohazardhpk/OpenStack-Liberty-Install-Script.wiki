@@ -368,3 +368,11 @@ If not you should end up with this:
 - Adding Murano and App-Catalog **Need some help, if can, please DO!**
 - Second Compute node
 - Who knows maybe even PIZZA!
+
+# Authors
+
+Copyright (C)Eduard LUCHIAN : luchian.eduard@com.utcuj.ro
+
+# References
+- http://docs.openstack.org/liberty/install-guide-ubuntu/
+- https://github.com/ChaimaGhribi/OpenStack-Juno-Installation
