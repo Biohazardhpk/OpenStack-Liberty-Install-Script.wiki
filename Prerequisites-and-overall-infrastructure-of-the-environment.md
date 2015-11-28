@@ -5,4 +5,4 @@
 - Optional [Notepad++](https://notepad-plus-plus.org/) in case you want to edit a file.
 
 ## Hardware Infrastructure
-![](http://s21.postimg.org/8ncs0eouv/Network_config.png)
+![](http://s20.postimg.org/l5cn5dtod/Network_config.png)
