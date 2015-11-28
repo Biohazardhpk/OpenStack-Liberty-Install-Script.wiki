@@ -3,3 +3,6 @@
 - [VMware Workstation](https://www.vmware.com/products/workstation)
 - [MobaXterm](http://mobaxterm.mobatek.net/download.html)
 - Optional [Notepad++](https://notepad-plus-plus.org/) in case you want to edit a file.
+
+## Hardware Infrastructure
+
