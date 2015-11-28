@@ -12,9 +12,9 @@ For the deployment two virtual machines will be necessary with two NIC cards att
 ### The topology is presented in the figure below
 ![](http://s20.postimg.org/l5cn5dtod/Network_config.png)
 
-## Machines configuration
-- If you want to have a decent running speed for the cloud environment I recommend that each virtual machine to have at least 4 GB of RAM memory and a virtual HDD of 320 GB.
-- The operation system is [Ubuntu 14.04 LTS "Trusty Tahr" x64](https://help.ubuntu.com/community/Installation/MinimalCD) 
+## Machine configuration
+- If you want to have a decent running speed for the cloud environment I recommend that for each virtual machine to allocate at least 4 GB of RAM memory and a virtual HDD of 320 GB.
+- The operation system  on both machines must be [Ubuntu 14.04 LTS "Trusty Tahr" x64](https://help.ubuntu.com/community/Installation/MinimalCD) 
 
 During the installation select "Basic Ubuntu server" and "SSH server".
 
@@ -25,44 +25,54 @@ A graphical environment is optional since most of the work will be carried out t
 ### Controller
 
 - The controller node has two Network Interfaces: eth0 (used for management network) and eth1 is external.
- 
+
+___
+
 Change to super user mode:
 
     sudo su
 
+___
+
 Set the hostname:
 
-    > vi /etc/hostname
-    >> controller
+    vi /etc/hostname
+
+    controller
+
+___
 
 Edit /etc/hosts:
 
-    > vi /etc/hosts
-    >>#controller
-    >> 10.0.0.11       controller
-    >> # compute1
-    >> 10.0.0.21       compute1
+    vi /etc/hosts
+
+    #controller
+    10.0.0.11       controller
+    # compute1
+    10.0.0.21       compute1
 
 - Note:
 
 Remove or comment the line beginning with 127.0.1.1.
 
-- Edit network settings to configure the interfaces eth0 and eth1:
+___
 
-vi /etc/network/interfaces
+Edit network settings to configure the interfaces eth0 and eth1:
 
-# The management network interface
-auto eth0
-iface eth0 inet static
-    address 10.0.0.11
-    netmask 255.255.255.0
-    network 10.0.0.0
+    vi /etc/network/interfaces
 
-# The public network interface
-auto eth1
-iface eth1 inet static
-    address 192.168.100.11
-    netmask 255.255.255.0
-    network 192.168.100.0
-    gateway 192.168.100.1
-    dns-nameservers 8.8.8.8 8.8.4.4
+    # The management network interface
+    auto eth0
+    iface eth0 inet static
+        address 10.0.0.11
+        netmask 255.255.255.0
+        network 10.0.0.0
+
+    # The public network interface
+    auto eth1
+    iface eth1 inet static
+        address 10.3.3.111
+        netmask 255.255.255.0
+        network 10.3.3.0
+        gateway 10.3.3.1
+        dns-nameservers 8.8.8.8 8.8.4.4 (Here please check your network configuration and substitute appropriately) 
