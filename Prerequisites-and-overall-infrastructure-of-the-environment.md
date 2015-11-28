@@ -363,7 +363,7 @@ If not you should end up with this:
 >>DEMO_PASS
 
 # This tutorial will be continued with:
-- Configuring the network for instances internet access
+- Configuring the network for internet access to the instances
 - Launching an instance
 - Adding Murano and App-Catalog **Need some help, if can, please DO!**
 - Second Compute node
