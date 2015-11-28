@@ -76,3 +76,58 @@ Edit network settings to configure the interfaces eth0 and eth1:
         network 10.3.3.0
         gateway 10.3.3.1
         dns-nameservers 8.8.8.8 8.8.4.4 (Here please check your network configuration and substitute appropriately) 
+
+### Compute1
+
+- The compute node has two Network Interfaces: eth0 (used for management network) and eth1 is external.
+
+___
+
+Change to super user mode:
+
+    sudo su
+
+___
+
+Set the hostname:
+
+    vi /etc/hostname
+
+    compute1
+
+___
+
+Edit /etc/hosts:
+
+    vi /etc/hosts
+
+    #controller
+    10.0.0.11       controller
+    # compute1
+    10.0.0.21       compute1
+
+- Note:
+
+Remove or comment the line beginning with 127.0.1.1.
+
+___
+
+Edit network settings to configure the interfaces eth0 and eth1:
+
+    vi /etc/network/interfaces
+
+    # The management network interface
+    auto eth0
+    iface eth0 inet static
+        address 10.0.0.21
+        netmask 255.255.255.0
+        network 10.0.0.0
+
+    # The public network interface
+    auto eth1
+    iface eth1 inet static
+        address 10.3.3.121
+        netmask 255.255.255.0
+        network 10.3.3.0
+        gateway 10.3.3.1
+        dns-nameservers 8.8.8.8 8.8.4.4 (Here please check your network configuration and substitute appropriately) 
