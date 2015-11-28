@@ -15,6 +15,7 @@ For the deployment two virtual machines will be necessary with two NIC cards att
 ## Machine configuration
 - If you want to have a decent running speed for the cloud environment I recommend that for each virtual machine to allocate at least 4 GB of RAM memory and a virtual HDD of 320 GB.
 - The operation system  on both machines must be [Ubuntu 14.04 LTS "Trusty Tahr" x64](https://help.ubuntu.com/community/Installation/MinimalCD) 
+- For the network interfaces you can use a host only one for the Management network and a bridged one for the Internet/data network.
 
 During the installation select "Basic Ubuntu server" and "SSH server".
 
