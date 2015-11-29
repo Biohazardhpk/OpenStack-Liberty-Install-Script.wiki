@@ -15,7 +15,7 @@ For the deployment two virtual machines will be necessary with two NIC cards att
 ## Machine configuration
 - If you want to have a decent running speed for the cloud environment I recommend that for each virtual machine to allocate at least 4 GB of RAM memory and a virtual HDD of 320 GB.
 - The operation system  on both machines must be [Ubuntu 14.04 LTS "Trusty Tahr" x64](https://help.ubuntu.com/community/Installation/MinimalCD) 
-- For the network interfaces you can use a host only one for the Management network and a bridged one for the Internet/data network.
+- For the network interfaces you can use NAT for the Management network and a bridged one for the Internet/data network.
 
 During the installation select "Basic Ubuntu server" and "SSH server".
 
@@ -62,21 +62,20 @@ Edit network settings to configure the interfaces eth0 and eth1:
 
     vi /etc/network/interfaces
 
-    # The management network interface
+    # The primary network interface
     auto eth0
     iface eth0 inet static
-        address 10.0.0.11
-        netmask 255.255.255.0
-        network 10.0.0.0
+            address 10.0.0.11
+            netmask 255.255.255.0
+            gateway 10.0.0.1
+            dns-nameserver 10.0.0.1
 
     # The public network interface
     auto eth1
-    iface eth1 inet static
-        address 10.3.3.111
-        netmask 255.255.255.0
-        network 10.3.3.0
-        gateway 10.3.3.1
-        dns-nameservers 8.8.8.8 8.8.4.4 (Here please check your network configuration and substitute appropriately) 
+    iface  eth1 inet manual
+        up ip link set dev $IFACE up
+        down ip link set dev $IFACE down
+
 
 ### Compute1
 
@@ -120,18 +119,16 @@ Edit network settings to configure the interfaces eth0 and eth1:
     # The management network interface
     auto eth0
     iface eth0 inet static
-        address 10.0.0.21
-        netmask 255.255.255.0
-        network 10.0.0.0
+            address 10.0.0.21
+            netmask 255.255.255.0
+            gateway 10.0.0.1
+            dns-nameserver 10.0.0.1
 
     # The public network interface
     auto eth1
-    iface eth1 inet static
-        address 10.3.3.121
-        netmask 255.255.255.0
-        network 10.3.3.0
-        gateway 10.3.3.1
-        dns-nameservers 8.8.8.8 8.8.4.4 (Here please check your network configuration and substitute appropriately) 
+    iface  eth1 inet manual
+      up ip link set dev $IFACE up
+      down ip link set dev $IFACE down
 
 # OpenStack environment details
 
