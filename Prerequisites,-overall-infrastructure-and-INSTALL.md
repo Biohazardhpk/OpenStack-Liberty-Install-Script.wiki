@@ -354,7 +354,8 @@ If not you should end up with this:
 
 ![](http://s20.postimg.org/ie3h907st/openstack_login.png)
 
--The credentials if the environment was not modified are:
+
+- The credentials if the environment was not modified are:
 
 >admin
 >>ADMIN_PASS
