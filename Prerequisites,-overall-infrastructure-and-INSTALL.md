@@ -1,8 +1,11 @@
+
 # Welcome to the OpenStack-Liberty-Script install wiki!
 ## Necessary software
 - [VMware Workstation](https://www.vmware.com/products/workstation)
 - [MobaXterm](http://mobaxterm.mobatek.net/download.html)
 - Optional [Notepad++](https://notepad-plus-plus.org/) in case you want to edit a file.
+
+Note: Make a PortFowarding rule for SSH on the NAT network in VMware for the two VM's
 
 ## Hardware Infrastructure
 For the deployment two virtual machines will be necessary with two NIC cards attached:
@@ -370,9 +373,32 @@ Note:If you reboot your VM's in order to re-spring the cloud you must run:
 
     ./compute-restart.sh
 
+# Test your new cloud!
+To give the newly cloud a test-drive just run this:
+
+    ./instance_test.sh
+
+- At the prompt just enter the corresponding network configuration to the eth1 of your VM's
+
+In my case are the following:
+
+     Public network with cidr
+         10.3.3.0/24
+     Enter start IP address
+         10.3.3.100
+     Enter end IP address
+         10.3.3.200
+     Enter DNS 
+         95.77.94.88
+     Enter gateway
+         10.3.3.1
+
+- After the script finishes you can access the two instances from the console inside Horizon (make a PortFowarding rule for it on the NAT network in VMware)
+- The public instace can also be accessed trough ssh from your pc.
+- The credentials for the two instances are: cirros/cubswin:)
+
 # This tutorial will be continued with:
 - Configuring the network for internet access to the instances
-- Launching an instance
 - Adding Murano and App-Catalog **Need some help, if can, please DO!**
 - Second Compute node
 - Who knows maybe even PIZZA!
